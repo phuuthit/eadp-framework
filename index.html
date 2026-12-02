@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className='js';addEventListener('error',function(){document.documentElement.className=''});</script>
 <title>Equitable Adaptation Development Pathways (EADP) | Phuu Thit Kyaw</title>
 <meta name="description" content="A seven-step framework for planning climate adaptation that is fair to different groups, not only effective on average. MSc thesis by Phuu Thit Kyaw, Wageningen University & Research, in partnership with Deltares.">
 <meta property="og:title" content="Equitable Adaptation Development Pathways (EADP)">
@@ -101,7 +102,66 @@ table.t .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 #tip{position:absolute;z-index:30;max-width:300px;background:var(--ink);color:#fff;font-size:14.5px;line-height:1.45;padding:10px 12px;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .15s}
 #tip.on{opacity:1}
 
-/* figure 1: maps */
+/* figure 1: same hazards, different impacts */
+.delta{margin:26px 0 38px}
+.dtitle{font:400 clamp(24px,2.6vw,30px)/1.2 var(--serif);margin:0 0 12px}
+.sky{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 8px 6px;min-height:66px}
+.sky::before,.dg .sc::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.sky::before{background:#FBF1D9}
+.dg .sc::before{background:linear-gradient(#FBF1D9,#F1F5F6 88%)}
+.delta:not([data-step="1"]) .sky::before,.delta:not([data-step="1"]) .sc::before{opacity:1}
+.hzi{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;font:600 14.5px/1.25 var(--sans);opacity:0;transform:translateY(-12px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.hzi svg{width:40px;height:40px;flex:none}
+.delta:not([data-step="1"]) .hzi{opacity:1;transform:none}
+.delta[data-step="2"] .hzi{transition-delay:var(--hd)}
+.hzi.dim{opacity:.35!important}
+.hzi.hot{color:var(--river)}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.dg{all:unset;box-sizing:border-box;display:block;cursor:pointer;--wa:#BFDDEB;--pl:#3E8E41;--pf:#8CC56A;--ea:#E8D6B8}
+.dg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dg .sc{display:block;position:relative}
+.dg svg{display:block;position:relative;width:100%;height:auto;overflow:visible}
+.dg .ln{display:block;height:3px;background:var(--slate);transition:margin .7s cubic-bezier(.2,.7,.2,1) var(--dl),background .6s ease var(--dl),box-shadow .2s}
+.dg .lab{display:block;padding:10px 9px 0;min-height:7.6em}
+.dg b{display:block;font:600 15px/1.3 var(--sans)}
+.dg .imp{display:block;font:400 21px/1.18 var(--serif);color:var(--gc);margin-top:6px}
+.dg .from{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.dg .imp,.dg .from{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+.delta[data-step="3"] .ln{margin:0 9px;background:var(--gc)}
+.delta[data-step="3"] .dg.sel .ln{box-shadow:0 3px 0 var(--gc)}
+.delta[data-step="3"] .imp,.delta[data-step="3"] .from{opacity:1;transform:none;transition-delay:calc(var(--dl) + .5s)}
+.delta[data-step="3"] .dg:hover b{text-decoration:underline;text-underline-offset:3px}
+.dg .k{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dg .fw{fill:var(--wa)} .dg .fe{fill:var(--ea)} .dg .fp{fill:var(--pf)} .dg .fa{fill:#D9C9A8}
+.dg .t{stroke:var(--pl)}
+.dg .pp .k{stroke-width:2.4;transition:stroke .6s ease var(--dl)}
+.dg .hd{fill:#fff} .dg .ht{fill:#F3E3B5}
+.delta[data-step="3"] .pp .k{stroke:var(--gc)}
+/* step 3: what each group loses most */
+.dg .salt{fill:#D8C36A;opacity:0;transform:scaleX(0);transform-origin:220px 132px;transition:transform .5s ease,opacity .3s ease}
+.dg .t.s{transform-box:fill-box;transform-origin:50% 100%;transition:stroke .6s ease,transform .6s ease}
+.dg .hz2,.dg .crk,.dg .surge{opacity:0;transition:opacity .4s ease}
+.dg .surge{transform-origin:164px 112px}
+.dg .c{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s ease}
+.dg .fl{transform-origin:0 140px;transition:transform .5s ease}
+.dg .hs{transform-origin:47px 140px;transition:transform .5s ease}
+.dg .bt{transform-origin:176px 140px;transition:transform .5s ease}
+.delta:not([data-step="1"]) .wave{animation:bob 1.6s ease-in-out infinite alternate}
+.delta[data-step="3"] .salt{opacity:.85;transform:scaleX(.56);transition:transform 1.6s ease calc(var(--dl) + .3s),opacity .4s ease calc(var(--dl) + .3s)}
+.delta[data-step="3"] .t.s{stroke:#B3922A;transform:scaleY(.62);transition-delay:calc(var(--dl) + 1.2s)}
+.delta[data-step="3"] .hz2{opacity:1;transition-delay:calc(var(--dl) + .3s)}
+.delta[data-step="3"] .surge{opacity:1;transition-delay:calc(var(--dl) + .3s);animation:surge 2.4s ease-in-out calc(var(--dl) + .3s) infinite alternate}
+.delta[data-step="3"] .c{animation:wilt 1.4s ease calc(var(--dl) + .4s) forwards;transform:scale(.86);transition-delay:calc(var(--dl) + .9s)}
+.delta[data-step="3"] .c1{animation-delay:calc(var(--dl) + .8s)}
+.delta[data-step="3"] .crk{opacity:1;transition-delay:calc(var(--dl) + 1.3s)}
+.delta[data-step="3"] .fl{transform:scaleY(2.4);transition:transform 1.6s ease calc(var(--dl) + .3s)}
+.delta[data-step="3"] .hs{transform:rotate(-4deg);transition:transform 1.1s ease calc(var(--dl) + 1s)}
+.delta[data-step="3"] .bt{transform:rotate(5deg) translateY(-9px);transition:transform 1.6s ease calc(var(--dl) + .3s)}
+@keyframes surge{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes bob{from{transform:translateY(-1.5px)}to{transform:translateY(2px)}}
+@keyframes wilt{to{fill:#D6B47E}}
+
+/* figure 2: maps */
 .figwide{margin:34px 0 8px}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px;max-width:900px}
 .groups figure svg{display:block;width:100%;height:auto}
@@ -113,7 +173,7 @@ table.t .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* wheel */
 .wheelfig{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;margin:30px 0 0}
 #wheel{display:block;width:100%;height:auto;max-width:660px;overflow:visible}
-.seg{cursor:pointer;transition:transform .3s ease,opacity .3s ease;outline:none}
+.seg{cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s ease;outline:none}
 .seg path.w{stroke:var(--bg);stroke-width:5}
 .seg:hover{transform:scale(1.015);transform-origin:400px 400px}
 .seg:focus-visible path.inner{stroke:var(--ink);stroke-width:3}
@@ -242,6 +302,33 @@ tr[hidden]{display:none}
 .notes li{margin-bottom:6px}
 footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:14.5px;color:var(--muted)}
 
+/* motion */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero .a{opacity:0;transform:translateY(14px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes up{to{opacity:1;transform:none}}
+.cover{overflow:hidden}
+.js .cover img{animation:kb 12s ease-out both}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+.js .dots .d i.on{background:var(--off);transition:background .35s ease;transition-delay:calc(var(--i)*70ms + 250ms)}
+.js .dots>div.in .d i.on{background:var(--slate)}
+.js #wheel.pre .seg{opacity:0;transform:scale(.86);transform-origin:400px 400px}
+.js #wheel .ringG,.js #wheel .hubG{transition:opacity .8s ease .6s}
+.js #wheel.pre .ringG,.js #wheel.pre .hubG{opacity:0}
+.flash{animation:up2 .45s ease}
+@keyframes up2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#metro .cb,#metro .nv{transition:opacity .5s ease}
+#metro .hid{opacity:0}
+#metro .guide{stroke:var(--river);stroke-width:1.5;stroke-dasharray:4 5;transition:opacity .3s}
+#metro .sd.curT{fill:var(--river);font-weight:700}
+.tabs .play{color:var(--river);font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  .delta *,.sky::before,.dg .sc::before{transition:none!important;animation:none!important}
+  .delta[data-step="3"] .c{fill:#D6B47E}
+  .js .rv,.js .hero .a{opacity:1;transform:none;transition:none;animation:none}
+  .js .cover img,.flash{animation:none}
+  .js .dots .d i.on{background:var(--slate);transition:none}
+}
 @media (max-width:980px){
   .brief{grid-template-columns:1fr 1fr;gap:28px 32px}
   .split{display:block}
@@ -262,6 +349,9 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
   .brief{grid-template-columns:1fr}
   section.sec{padding-top:64px}
   .groups{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:1fr 1fr}
+  .hzi{flex-direction:column;text-align:center;font-size:13px;gap:2px}
+  .dg .imp{font-size:19px}
   .dots>div{grid-template-columns:1fr;gap:6px}
   .experts{columns:1}
   .fc .c2{grid-template-columns:1fr}
@@ -271,6 +361,11 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
 }
 @media print{
   .topbar,.rail,.tabs,#tip{display:none!important}
+  .js .rv,.js .hero .a{opacity:1!important;transform:none!important;animation:none!important}
+  .js .dots .d i.on{background:var(--slate)!important}
+  .js .cover img{animation:none!important}
+  .delta *{animation:none!important;transition:none!important}
+  .delta[data-step="3"] .c{fill:#D6B47E}
   body{font-size:11.5pt}
   section.sec{padding-top:36pt}
   .stepsgrid,.split{display:block}
@@ -332,6 +427,33 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
     <div class="body">
     <div class="prose">
       <p>The effects of climate change are not spread evenly. Groups that are already marginalised or vulnerable, because of their income, gender, race, age or where they live, are affected more than others (IPCC, 2022).</p>
+      <p>The example used in this thesis shows the idea. The same hazards reach a whole delta, but each group living in it ranks a different impact highest.</p>
+    </div>
+    <figure class="delta" id="delta" data-step="1">
+      <p class="dtitle">Same hazards, different impacts</p>
+      <div class="tabs" role="group" aria-label="Steps of the illustration">
+        <button type="button" data-ds="1" aria-pressed="true">1. One delta, four groups</button>
+        <button type="button" data-ds="2" aria-pressed="false">2. The same hazards</button>
+        <button type="button" data-ds="3" aria-pressed="false">3. Different impacts</button>
+        <button type="button" class="play" id="dplay">▶ Play</button>
+      </div>
+      <div class="dwrap">
+        <div class="sky">
+          <span class="hzi" data-h="ds" style="--hd:0ms"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#15232B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="8" fill="#F2C14E"/><path d="M34.0 22.0L39.0 22.0"/><path d="M30.5 30.5L34.0 34.0"/><path d="M22.0 34.0L22.0 39.0"/><path d="M13.5 30.5L10.0 34.0"/><path d="M10.0 22.0L5.0 22.0"/><path d="M13.5 13.5L10.0 10.0"/><path d="M22.0 10.0L22.0 5.0"/><path d="M30.5 13.5L34.0 10.0"/></svg>Drought and salinity intrusion</span>
+          <span class="hzi" data-h="fl" style="--hd:450ms"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#15232B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="#DDE7EC" d="M13 27a7 7 0 0 1 1 -13.9a9 9 0 0 1 17.4 2.4a6 6 0 0 1 0.6 11.5z"/><path stroke="#2C7DA0" d="M15 32l-2 6M22 32l-2 6M29 32l-2 6"/></svg>Seasonal flooding</span>
+          <span class="hzi" data-h="ss" style="--hd:900ms"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#15232B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="#BFDDEB" d="M5 34c1 -24 22 -30 34 -16c-11 -4 -19 3 -18 16z"/><path d="M3 34h38"/></svg>Storm surge</span>
+        </div>
+        <div class="dgrid">
+        <button type="button" class="dg" data-g="0" aria-pressed="false" aria-label="Smallholder rice farmers: Yield loss from salinity intrusion" style="--gc:#3E8E41;--dl:0ms"><span class="sc"><svg viewBox="0 0 220 170" aria-hidden="true"><rect class="fw" x="0" y="124" width="220" height="16"/><rect class="salt" x="0" y="124" width="220" height="16"/><path class="k t" d="M18 124l-8 -28M18 124v-34M18 124l8 -28"/><path class="k t" d="M46 124l-8 -28M46 124v-34M46 124l8 -28"/><path class="k t" d="M74 124l-8 -28M74 124v-34M74 124l8 -28"/><path class="k t s" d="M158 124l-8 -28M158 124v-34M158 124l8 -28"/><path class="k t s" d="M186 124l-8 -28M186 124v-34M186 124l8 -28"/><path class="k t s" d="M210 124l-8 -28M210 124v-34M210 124l8 -28"/><g class="pp"><path class="k" d="M107 138L114 116L121 138"/><path class="k" d="M114 116V94"/><path class="k" d="M103 110L114 98L125 110"/><circle class="k hd" cx="114" cy="87" r="6.5"/><path class="k ht" d="M99 84L114 71L129 84Z"/></g><path class="k hz2" d="M214 154h-62m11 -6l-11 6l11 6"/><path class="k" d="M0 140H220"/></svg></span><i class="ln"></i><span class="lab"><b>Smallholder rice farmers</b><span class="imp">Yield loss</span><span class="from">from salinity intrusion</span></span></button>
+        <button type="button" class="dg" data-g="1" aria-pressed="false" aria-label="Coastal shrimp aquaculture farmers: Pond damage from storm surge" style="--gc:#2C7DA0;--dl:450ms"><span class="sc"><svg viewBox="0 0 220 170" aria-hidden="true"><rect class="fw" x="40" y="120" width="104" height="20"/><path class="fw" d="M166 140v-18q7 -8 14 0t14 0t14 0t14 0v18z"/><path class="k wave" d="M166 122q7 -8 14 0t14 0t14 0t14 0"/><path class="k fe" d="M10 140l16 -30h22l16 30z"/><path class="k fe" d="M124 140l16 -30h14l16 30z"/><path class="k" d="M72 131q6 -7 13 0M94 134q6 -7 13 0M106 127q6 -7 13 0"/><g class="pp"><path class="k" d="M30 110L37 88L44 110"/><path class="k" d="M37 88V66"/><path class="k" d="M26 82L37 70L48 82"/><circle class="k hd" cx="37" cy="59" r="6.5"/><path class="k ht" d="M22 56L37 43L52 56Z"/></g><path class="k" d="M48 82L70 104m-5 0q5 7 10 0"/><path class="k crk" d="M147 112l-4 9l5 7l-3 9"/><path class="k surge" d="M156 112c0 -52 44 -64 62 -40c-18 -8 -34 6 -32 40"/><path class="k" d="M0 140H220"/></svg></span><i class="ln"></i><span class="lab"><b>Coastal shrimp aquaculture farmers</b><span class="imp">Pond damage</span><span class="from">from storm surge</span></span></button>
+        <button type="button" class="dg" data-g="2" aria-pressed="false" aria-label="Fruit orchard farmers: Dead trees from drought" style="--gc:#C4622D;--dl:900ms"><span class="sc"><svg viewBox="0 0 220 170" aria-hidden="true"><path class="k" d="M38 140V102"/><circle class="k fp c c0" cx="38" cy="80" r="24"/><path class="k" d="M180 140V102"/><circle class="k fp c c1" cx="180" cy="80" r="24"/><g class="pp"><path class="k" d="M101 140L108 118L115 140"/><path class="k" d="M108 118V96"/><path class="k" d="M97 112L108 100L119 112"/><circle class="k hd" cx="108" cy="89" r="6.5"/><path class="k ht" d="M93 86L108 73L123 86Z"/></g><path class="k fe" d="M119 112h13l-2 10h-9z"/><path class="k crk" d="M72 140l6 9l-5 8M144 140l-5 9l6 8"/><path class="k" d="M0 140H220"/></svg></span><i class="ln"></i><span class="lab"><b>Fruit orchard farmers</b><span class="imp">Dead trees</span><span class="from">from drought</span></span></button>
+        <button type="button" class="dg" data-g="3" aria-pressed="false" aria-label="Landless labourers and small-scale fishers: Income loss and housing damage " style="--gc:#7D5BD6;--dl:1350ms"><span class="sc"><svg viewBox="0 0 220 170" aria-hidden="true"><rect class="fw fl" x="0" y="130" width="220" height="10"/><g class="hs"><path class="k" d="M26 112V140M68 112V140"/><path class="k fe" d="M20 112V84h54v28z"/><path class="k fa" d="M12 84l35 -26l35 26z"/><path class="k" d="M40 112V96h12v16"/><path class="k crk" d="M66 88l-5 9l5 8"/></g><g class="pp"><path class="k" d="M105 140L112 118L119 140"/><path class="k" d="M112 118V96"/><path class="k" d="M101 112L112 100L123 112"/><circle class="k hd" cx="112" cy="89" r="6.5"/></g><g class="bt"><path class="k fe" d="M140 124h72l-12 16h-48z"/><path class="k" d="M162 124l24 -22"/></g><path class="k" d="M0 140H220"/></svg></span><i class="ln"></i><span class="lab"><b>Landless labourers and small-scale fishers</b><span class="imp">Income loss and housing damage</span><span class="from"></span></span></button>
+        </div>
+      </div>
+      <p class="note" id="dnote" aria-live="polite"></p>
+      <figcaption>Figure 1. Same hazards, different impacts. A hypothetical example from the defence presentation: four groups in the Vietnamese Mekong Delta, and the impact each of them ranks highest. Illustration drawn for this page.</figcaption>
+    </figure>
+    <div class="prose">
       <p><b>Adaptation pathways</b> are a well-known way to plan for an uncertain future. Instead of one fixed plan, a pathway is a sequence of measures: some to carry out now, some to keep for later, with agreed points at which to move from one to the next. This keeps options open and helps to avoid being locked in to a choice that later turns out badly.</p>
       <p>But pathway approaches often look from above. They work with <span class="term" tabindex="0" data-def="Looking at a whole area or population as one, using totals or averages.">aggregated</span> outcomes, or assume that everyone in an area will respond in the same way. The thesis names three problems that follow from this:</p>
       <ul>
@@ -382,7 +504,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
       </div>
       <div class="groups" id="groups"></div>
       <p class="note" id="gnote" aria-live="polite"></p>
-      <figcaption>Figure 1. A hypothetical illustration. Each line is an adaptation measure. A dot is a point where a group can move to another measure; a short bar means a measure stops working. SD1 and SD2 are two strategic directions set by decision-makers (see Step 2). Redrawn from the thesis (Figures D6 and D7) and the defence presentation. The single map is a schematic.</figcaption>
+      <figcaption>Figure 2. A hypothetical illustration. Each line is an adaptation measure. A dot is a point where a group can move to another measure; a short bar means a measure stops working. SD1 and SD2 are two strategic directions set by decision-makers (see Step 2). Redrawn from the thesis (Figures D6 and D7) and the defence presentation. The single map is a schematic.</figcaption>
     </figure>
 
     <div class="prose">
@@ -430,7 +552,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
           <button type="button" data-lens="recog" aria-pressed="false">Respect for different needs and values</button>
         </div>
         <p class="note" id="lnote" aria-live="polite"></p>
-        <figcaption>Figure 2. The EADP framework. Inner ring: the seven steps. Outer ring: what is new, or the key feature, in each step. Select a step to jump to it. Redrawn from Figure 4.2 of the thesis.</figcaption>
+        <figcaption>Figure 3. The EADP framework. Inner ring: the seven steps. Outer ring: what is new, or the key feature, in each step. Select a step to jump to it. Redrawn from Figure 4.2 of the thesis.</figcaption>
       </div>
     </figure>
     <div class="body">
@@ -459,7 +581,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
           <div class="new"><b>What is new</b><p>Impacts are assessed separately for each group, instead of as one average for the whole area.</p></div>
           <div class="ex">
             <b class="lbl">In the example</b>
-            <div class="prose"><p>Four groups are identified. Select a group to see which impact it ranks highest.</p></div>
+            <div class="prose"><p>The four groups from Figure 1 are identified. Select a group to see which impact it ranks highest.</p></div>
             <div class="tabs" role="group" aria-label="Stakeholder group" id="g1tabs"></div>
             <div class="pick" aria-live="polite"><p class="src" style="margin:0 0 2px">Ranked highest by this group</p><p class="big" id="g1big"></p><p id="g1why" style="margin:0 0 12px"></p></div>
             <p class="cap">Hypothetical example from the defence presentation, for groups in the inland and upper Vietnamese Mekong Delta that are vulnerable to drought-induced salinity intrusion, seasonal flooding and storm surges. The next steps follow the rice farmers.</p>
@@ -636,10 +758,19 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
               <button type="button" data-goal="g1" aria-pressed="false"><span class="dot" style="background:var(--gP)"></span>Goal 1: put the most vulnerable first</button>
               <button type="button" data-goal="g2" aria-pressed="false"><span class="dot" style="background:var(--gU)"></span>Goal 2: maximise overall benefits</button>
             </div>
+            <div class="tabs" role="group" aria-label="Follow the thresholds">
+              <span class="lab">Follow the thresholds:</span>
+              <button type="button" data-stage="all" aria-pressed="true">Whole map</button>
+              <button type="button" data-stage="today" aria-pressed="false">Today</button>
+              <button type="button" data-stage="t1" aria-pressed="false">T1</button>
+              <button type="button" data-stage="t2" aria-pressed="false">T2</button>
+              <button type="button" data-stage="t3" aria-pressed="false">T3</button>
+              <button type="button" class="play" id="playBtn">▶ Play</button>
+            </div>
             <figure>
               <div class="scroll"><svg id="metro" viewBox="0 0 1100 540" role="img" aria-label="Metro map of adaptation pathways for rice farmers under two strategic directions"></svg></div>
               <p class="note" id="metroNote" aria-live="polite"></p>
-              <figcaption>Figure 3. Pathways for small-scale rice farmers, under two strategic directions and three thresholds. Hypothetical. Redrawn from Figures 4.5 and 4.7 of the thesis.</figcaption>
+              <figcaption>Figure 4. Pathways for small-scale rice farmers, under two strategic directions and three thresholds. Hypothetical. Redrawn from Figures 4.5 and 4.7 of the thesis.</figcaption>
             </figure>
 
             <h4 style="margin-top:40px">The scorecard</h4>
@@ -780,7 +911,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
         <tr data-s="later"><td>Offer multiple entry points, so EADP can be fitted into ongoing work</td><td>Not included.</td><td><span class="st later">Further research</span></td></tr>
         <tr data-s="done"><td>Make the concept of equity clearer</td><td>Equity is defined consistently as three kinds of justice: distributive, procedural and recognitional.</td><td><span class="st done">Taken up</span></td></tr>
         <tr data-s="done"><td>Rename the steps so that they are recognisable</td><td>The steps were renamed in line with CRDAPP. Designing and evaluating pathways became one step.</td><td><span class="st done">Taken up</span></td></tr>
-        <tr data-s="done"><td>Redesign the main diagram</td><td>A new wheel shows the steps in the inner ring and what is new in the outer ring (Figure 2).</td><td><span class="st done">Taken up</span></td></tr>
+        <tr data-s="done"><td>Redesign the main diagram</td><td>A new wheel shows the steps in the inner ring and what is new in the outer ring (Figure 3).</td><td><span class="st done">Taken up</span></td></tr>
         <tr data-s="done"><td>Simplify the names of the distributive justice principles</td><td>The names are no longer used in the framework. Groups ask what a fair distribution of outcomes is.</td><td><span class="st done">Taken up</span></td></tr>
         <tr data-s="done"><td>Be consistent with the terms and processes of other pathway approaches</td><td>“Measures” replaces “strategies” and “thresholds” replaces “decision points”. Pathways are drawn as a metro map, not a tree, and scored on a scorecard.</td><td><span class="st done">Taken up</span></td></tr>
         <tr data-s="later"><td>Describe the benefits, limits and complexity of each tool</td><td>Not fully addressed. It goes beyond the scope of the thesis.</td><td><span class="st later">Further research</span></td></tr>
@@ -808,6 +939,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
 <section class="sec" id="limits">
   <div class="wrap split">
     <div class="head">
+      <span id="next"></span>
     <p class="kicker">Limits and next steps</p>
     <h2>What the framework cannot yet show</h2>
     </div>
@@ -926,6 +1058,9 @@ const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const press=(btns,b)=>btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flash=e=>{if(reduce||!e)return;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')};
+const onceVisible=(e,fn,th=.3)=>{if(reduce||!('IntersectionObserver' in window))return false;
+  const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){o.disconnect();fn()}},{threshold:th});o.observe(e);return true};
 
 const STEPS=[
  {n:1,name:"Map the distributed impacts",lines:["Map the","distributed","impacts"],inC:"#FCBB85",outC:"#FDCA9C",txt:"#33251A",outer:["Assess the distributional impacts","on different stakeholder groups"]},
@@ -961,7 +1096,31 @@ $$('.term').forEach(t=>{t.setAttribute('role','button');t.setAttribute('aria-des
   t.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()})});
 document.addEventListener('click',hideTip);
 
-/* ---------- FIGURE 1: one map or a map per group ---------- */
+/* ---------- FIGURE 1: same hazards, different impacts ---------- */
+(function(){
+  const fig=$('#delta'),tabs=$$('[data-ds]'),gs=$$('#delta .dg'),hz=$$('#delta .hzi'),note=$('#dnote');let sel=-1,timer=0;
+  const WHY=['Salinity is the biggest issue for rice farmers, because most of their yield loss is caused by salt intrusion.',
+    'Storm surge is the most serious for aquaculture farmers, because pond damage can reduce their income a lot.',
+    'Drought is seen as the worst by orchard farmers, because dead trees have the biggest impact on their income.',
+    'For labourers and fishers, income loss and housing damage are the most important impacts.'];
+  const HZ=['ds','ss','ds',''];
+  const N={1:'One delta, and four groups of people who make their living in it.',
+    2:'The same hazards reach all of them: drought-induced salinity intrusion, seasonal flooding and storm surges.',
+    3:'But each group ranks a different impact highest. Select a group to see why.'};
+  function set(n,quiet){fig.dataset.step=n;press(tabs,tabs.find(b=>+b.dataset.ds===n));if(n<3)sel=-1;
+    gs.forEach((g,i)=>{g.classList.toggle('sel',i===sel);g.setAttribute('aria-pressed',i===sel)});
+    hz.forEach(h=>{const m=sel>=0&&HZ[sel];h.classList.toggle('hot',!!m&&h.dataset.h===m);h.classList.toggle('dim',!!m&&h.dataset.h!==m)});
+    note.textContent=sel>=0?WHY[sel]:N[n];if(!quiet)flash(note)}
+  function play(){clearTimeout(timer);set(1);timer=setTimeout(()=>{set(2);timer=setTimeout(()=>set(3),3000)},1400)}
+  tabs.forEach(b=>b.addEventListener('click',()=>{clearTimeout(timer);set(+b.dataset.ds)}));
+  $('#dplay').addEventListener('click',play);
+  gs.forEach((g,i)=>g.addEventListener('click',()=>{clearTimeout(timer);sel=i;set(3)}));
+  set(1,true);
+  if(!onceVisible(fig,play,.55))set(3,true);
+  window._deltaPrint=()=>{clearTimeout(timer);set(3,true)};
+})();
+
+/* ---------- FIGURE 2: one map or a map per group ---------- */
 const GCOL=['#D9579B','#3D9A8B','#C9A227','#E8853D'];
 const GDATA=[
  {segs:[['M130 80V270','n'],['M130 80H260','n'],['M260 80H390','u'],['M390 80H440','u'],['M260 142V80','u'],['M130 142H270','u'],['M390 80V142','n'],['M390 142H440','n'],['M130 270H260','s'],['M260 270H390','s'],['M390 270H440','s'],['M260 270V335','n'],['M390 270V335','n'],['M260 335H390','p'],['M390 335H440','p']],
@@ -1002,10 +1161,13 @@ const GVAR={u:'var(--gU)',p:'var(--gP)',s:'var(--gS)'};
       else if(view==='eval'){const on=k!=='n'&&(filt==='all'||filt===k);p.style.stroke=on?GVAR[k]:'var(--off)'}
       else p.style.stroke=GCOL[g]});
   }
+  function drawIn(){if(reduce)return;lines.filter(p=>!p.closest('figure').hidden).forEach((p,i)=>{let L;try{L=p.getTotalLength()}catch(e){return}
+    p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();
+    p.style.transition=`stroke-dashoffset .7s ease ${i*14}ms, stroke .3s`;p.style.strokeDashoffset=0})}
   const vb=$$('[data-gv]'),fb=$$('[data-gf]');
-  vb.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.gv;press(vb,b);paint()}));
+  vb.forEach(b=>b.addEventListener('click',()=>{const was=view;view=b.dataset.gv;press(vb,b);paint();if(view==='one'||was==='one')drawIn();flash(note)}));
   fb.forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.gf;press(fb,b);paint()}));
-  paint();
+  paint();onceVisible(host,drawIn,.35);
 })();
 
 /* ---------- WHEEL ---------- */
@@ -1019,7 +1181,7 @@ function arc(r,a0,a1,cw){const L=Math.abs(a1-a0)>180?1:0;
 const svg=$('#wheel'),defs=el('defs',{},svg),segs=[];
 function goStep(n){const t=$('#step-'+n);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
 (function(){
-  const ringG=el('g',{'pointer-events':'none'},svg);
+  const ringG=el('g',{class:'ringG','pointer-events':'none'},svg);
   el('circle',{cx:C,cy:C,r:(RR0+RR1)/2,fill:'none',stroke:'var(--ring)','stroke-width':RR1-RR0},ringG);
   el('path',{id:'ringpath',d:arc((RR0+RR1)/2+1,163,381,true),fill:'none'},defs);
   const rt=el('text',{class:'ringtxt',dy:'5'},ringG);
@@ -1043,14 +1205,17 @@ function goStep(n){const t=$('#step-'+n);if(t)t.scrollIntoView({behavior:reduce?
     segs.push(g);
   });
   // iteration arrow between Step 3 and Step 4 (as in the thesis figure)
-  const b=START+3*SPAN,r=200,a0=b-13,a1=b+13,lg=el('g',{'aria-hidden':'true'},svg);
+  const b=START+3*SPAN,r=200,a0=b-13,a1=b+13,lg=el('g',{class:'hubG','aria-hidden':'true'},svg);
   el('path',{class:'loop',d:arc(r,a0+3,a1-3,true)},lg);
   [[a0,-1],[a1,1]].forEach(([a,dir])=>{const [x,y]=pt(r,a),[bx,by]=pt(r-6,a-3*dir),[cx2,cy2]=pt(r+6,a-3*dir);
     el('path',{class:'loopHead',d:`M${x} ${y}L${bx} ${by}L${cx2} ${cy2}Z`},lg)});
-  const hub=el('g',{'aria-hidden':'true'},svg);el('circle',{class:'hubc',cx:C,cy:C,r:R0-8},hub);
+  const hub=el('g',{class:'hubG','aria-hidden':'true'},svg);el('circle',{class:'hubc',cx:C,cy:C,r:R0-8},hub);
   for(let k=0;k<3;k++){const h0=-80+k*120,h1=h0+95;el('path',{class:'hubi',d:arc(26,h0,h1,true)},hub);
     const [x,y]=pt(26,h1),d=h1+90;
     el('path',{class:'huba',d:`M${x+9*Math.cos(rad(d))} ${y+9*Math.sin(rad(d))}L${x+6*Math.cos(rad(d+90))} ${y+6*Math.sin(rad(d+90))}L${x+6*Math.cos(rad(d-90))} ${y+6*Math.sin(rad(d-90))}Z`},hub)}
+  svg.classList.add('pre');
+  const intro=()=>{segs.forEach((g,i)=>g.style.transitionDelay=(i*130)+'ms');svg.classList.remove('pre');setTimeout(()=>segs.forEach(g=>g.style.transitionDelay=''),1800)};
+  if(!onceVisible(svg,intro,.3))svg.classList.remove('pre');
 })();
 const LENS={
  all:{s:[1,2,3,4,5,6,7],t:'Select a step on the wheel to read about it. The outer ring shows what is new, or the key feature, in each step.'},
@@ -1061,7 +1226,7 @@ const LENS={
 const lb=$$('[data-lens]');
 function setLens(k){const L=LENS[k];svg.classList.toggle('lens',L.s.length<7);
   segs.forEach((g,i)=>g.classList.toggle('on',L.s.includes(i+1)));$('#lnote').textContent=L.t}
-lb.forEach(b=>b.addEventListener('click',()=>{press(lb,b);setLens(b.dataset.lens)}));setLens('all');
+lb.forEach(b=>b.addEventListener('click',()=>{press(lb,b);setLens(b.dataset.lens);flash($('#lnote'))}));setLens('all');
 
 /* ---------- step rail: mini wheel and scroll position ---------- */
 (function(){
@@ -1087,7 +1252,7 @@ lb.forEach(b=>b.addEventListener('click',()=>{press(lb,b);setLens(b.dataset.lens
    ['Landless labourers and small-scale fishers','Income loss and housing damage','For labourers and fishers, income loss and housing damage are the most important impacts.']];
   const host=$('#g1tabs'),bs=[];
   G.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g[0];b.setAttribute('aria-pressed',i===0);
-    b.addEventListener('click',()=>{press(bs,b);show(i)});host.appendChild(b);bs.push(b)});
+    b.addEventListener('click',()=>{press(bs,b);show(i);flash($('.pick'))});host.appendChild(b);bs.push(b)});
   function show(i){$('#g1big').textContent=G[i][1];$('#g1why').textContent=G[i][2]}
   show(0);
 })();
@@ -1119,27 +1284,30 @@ const GOALS={g1:{c:'var(--gP)',s:['adjH','rsV','rs1','agV','agH']},g2:{c:'var(--
       el('tspan',{x:300,dy:'-8'},t).textContent=words.slice(0,cut);el('tspan',{x:300,dy:'19'},t).textContent=words.slice(cut+1)}
     else t.textContent=words});
   el('text',{x:300,y:Y.cur+5,'text-anchor':'end',class:'mut'},metro).textContent='Current';
+  const tickT={};
   el('line',{x1:300,x2:910,y1:500,y2:500,class:'axis','stroke-width':1.5},metro);
   [['T1',X.t1],['T2',X.t2],['T3',X.t3]].forEach(([l,x])=>{el('line',{x1:x,x2:x,y1:493,y2:507,class:'axis','stroke-width':1.5},metro);
-    el('text',{x,y:528,'text-anchor':'middle',class:'sd'},metro).textContent=l});
+    (tickT[l]=el('text',{x,y:528,'text-anchor':'middle',class:'sd'},metro)).textContent=l});
   function bracket(y0,y1,lines){const x=920,m=(y0+y1)/2;
     el('path',{d:`M${x} ${y0}q10 0 10 10V${m-8}q0 8 8 8q-8 0 -8 8V${y1-10}q0 10 -10 10`,fill:'none',stroke:'var(--ink)','stroke-width':1.3},metro);
     const t=el('text',{x:945,y:m-((lines.length-1)*10)+5,class:'sd'},metro);
     lines.forEach((ln,k)=>{el('tspan',{x:945,dy:k?20:0},t).textContent=ln})}
   bracket(62,222,['SD1: to boost','economic','activities']);bracket(298,458,['SD2: to work','in harmony','with the changing','environment']);
-  const lineG=el('g',{},metro);
+  const clipR=el('rect',{x:290,y:0,width:630,height:482},el('clipPath',{id:'mclip'},el('defs',{},metro)));
+  const guide=el('line',{class:'guide',x1:0,x2:0,y1:44,y2:500,opacity:0},metro);
+  const timeG=el('g',{'clip-path':'url(#mclip)'},metro),lineG=el('g',{},timeG);
   SEGS.forEach(([id,m,d])=>{segEls[id]=el('path',{d,class:'seg2',fill:'none','stroke-width':m==='cur'?6:7,stroke:m==='cur'?'#A9B1B6':M[m].c},lineG)});
-  [[X.t2,Y.hy],[X.t2,Y.adj]].forEach(([x,y])=>el('line',{x1:x,x2:x,y1:y-9,y2:y+9,stroke:'var(--ink)','stroke-width':3.5},metro));
-  [[X.t1,Y.irr],[X.t1,Y.hy],[X.t1,Y.adj],[X.t2,Y.irr],[X.t2,Y.int],[X.t3,Y.int],[X.t3,Y.irr],[X.t2,Y.rs],[X.t3,Y.rs],[X.t3,Y.ag]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:6,fill:'var(--ink)'},metro));
-  {const nv=el('text',{x:X.t2+16,y:Y.hy-3,class:'mut'},metro);el('tspan',{x:X.t2+16},nv).textContent='Not viable under the next';el('tspan',{x:X.t2+16,dy:18},nv).textContent='changing conditions';}
-  function callout(x,y,w,lines,tx,ty){const g=el('g',{class:'cb'},metro),h=lines.length*18+12;
+  [[X.t2,Y.hy],[X.t2,Y.adj]].forEach(([x,y])=>el('line',{x1:x,x2:x,y1:y-9,y2:y+9,stroke:'var(--ink)','stroke-width':3.5},timeG));
+  [[X.t1,Y.irr],[X.t1,Y.hy],[X.t1,Y.adj],[X.t2,Y.irr],[X.t2,Y.int],[X.t3,Y.int],[X.t3,Y.irr],[X.t2,Y.rs],[X.t3,Y.rs],[X.t3,Y.ag]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:6,fill:'var(--ink)'},timeG));
+  {const nv=el('text',{x:X.t2+16,y:Y.hy-3,class:'mut nv'},metro);nv.dataset.st=2;el('tspan',{x:X.t2+16},nv).textContent='Not viable under the next';el('tspan',{x:X.t2+16,dy:18},nv).textContent='changing conditions';}
+  function callout(x,y,w,lines,tx,ty,st){const g=el('g',{class:'cb'},metro),h=lines.length*18+12;g.dataset.st=st;
     el('line',{x1:tx,y1:ty,x2:x+w/2,y2:y<ty?y+h:y,stroke:'var(--boxLine)','stroke-width':1.2},g);
     el('rect',{x,y,width:w,height:h,rx:3},g);
     lines.forEach((ln,k)=>{el('text',{x:x+w/2,y:y+22+k*18,'text-anchor':'middle'},g).textContent=ln})}
-  callout(324,74,178,['Invested small-scale','infrastructure'],X.t1,Y.irr);
-  callout(636,8,200,['Constructed dykes and','regional sluice systems'],X.t2,Y.int);
-  callout(436,394,160,['Funded supports and','facilitated trainings'],X.t2,Y.rs);
-  callout(620,448,150,['Enforced land','tenure policies'],X.t3,Y.ag);
+  callout(324,74,178,['Invested small-scale','infrastructure'],X.t1,Y.irr,1);
+  callout(636,8,200,['Constructed dykes and','regional sluice systems'],X.t2,Y.int,2);
+  callout(436,394,160,['Funded supports and','facilitated trainings'],X.t2,Y.rs,2);
+  callout(620,448,150,['Enforced land','tenure policies'],X.t3,Y.ag,3);
   function paint(mode,set){SEGS.forEach(([id,m])=>{const e=segEls[id],base=m==='cur'?'#A9B1B6':M[m].c;
     if(mode==='goal'){const g=GOALS[set];e.style.stroke=g.s.includes(id)?g.c:'var(--off)';e.style.opacity=1}
     else if(mode==='row'){const own=m==='cur'||set.includes(m),via=set.some(k=>ROUTE[k].includes(id));e.style.stroke=base;e.style.opacity=own?1:via?.4:.1}
@@ -1149,8 +1317,29 @@ const GOALS={g1:{c:'var(--gP)',s:['adjH','rsV','rs1','agV','agH']},g2:{c:'var(--
     g1:'Preferred for Goal 1, putting the most vulnerable first: adjust planting schedules, move to rice-shrimp systems at T2, then to agroforestry at T3.',
     g2:'Preferred for Goal 2, maximising overall benefits: improved irrigation at T1, then intensified rice production in newly protected areas at T2.'};
   const gb=$$('[data-goal]'),noteEl=$('#metroNote');noteEl.textContent=TXT.none;
-  gb.forEach(b=>b.addEventListener('click',()=>{goal=b.dataset.goal;press(gb,b);paint(goal==='none'?'all':'goal',goal);noteEl.textContent=TXT[goal]}));
+  gb.forEach(b=>b.addEventListener('click',()=>{goal=b.dataset.goal;press(gb,b);paint(goal==='none'?'all':'goal',goal);note();flash(noteEl)}));
   paint('all');
+  /* follow the thresholds: the map is uncovered from left to right */
+  const ST={all:{e:912,n:3,g:0},today:{e:X.t1+1,n:0,g:0},t1:{e:X.t2-8,n:1,g:X.t1},t2:{e:X.t3-8,n:2,g:X.t2},t3:{e:912,n:3,g:X.t3}};
+  const STXT={today:'Today: the farmers follow their current practice.',
+    t1:'T1, when adaptation becomes necessary: minor crop losses begin. Under Direction 1 the farmers can adopt high-yield varieties or use improved irrigation and drainage. Under Direction 2 they can adjust their planting and sowing schedules.',
+    t2:'T2, when the current adaptation becomes ineffective: one main rice-growing season is lost. High-yield varieties and adjusted schedules stop working. Under Direction 1 the farmers can intensify rice production in newly protected areas. Under Direction 2 they can move to rice-shrimp systems.',
+    t3:'T3, when bigger changes in land use or livelihoods are needed: traditional rice farming becomes highly unprofitable. Under Direction 2 the farmers can shift to agroforestry.'};
+  let stage='all',cw=630,raf=0,timer=0;
+  const sb=$$('[data-stage]');
+  function note(){noteEl.textContent=stage==='all'?TXT[goal]:STXT[stage]}
+  function clipTo(w,ms){cancelAnimationFrame(raf);if(reduce||!ms){cw=w;clipR.setAttribute('width',w);return}
+    const w0=cw,t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-k,3);cw=w0+(w-w0)*e;clipR.setAttribute('width',cw);if(k<1)raf=requestAnimationFrame(f)})(t0)}
+  function setStage(k,ms=900){stage=k;const st=ST[k];clipTo(st.e-290,ms);
+    metro.querySelectorAll('[data-st]').forEach(e=>e.classList.toggle('hid',+e.dataset.st>st.n));
+    if(st.g){guide.setAttribute('x1',st.g);guide.setAttribute('x2',st.g)}guide.setAttribute('opacity',st.g?1:0);
+    for(const l in tickT)tickT[l].classList.toggle('curT',l.toLowerCase()===k);
+    press(sb,sb.find(b=>b.dataset.stage===k));note();flash(noteEl)}
+  sb.forEach(b=>b.addEventListener('click',()=>{clearTimeout(timer);setStage(b.dataset.stage)}));
+  $('#playBtn').addEventListener('click',()=>{clearTimeout(timer);const seq=['today','t1','t2','t3'];let i=0;
+    (function nx(){setStage(seq[i],i?1100:500);if(++i<seq.length)timer=setTimeout(nx,3400)})()});
+  window._eadpPrint=()=>{clearTimeout(timer);setStage('all',0)};
+  onceVisible(metro,()=>{if(stage!=='all')return;cw=X.t1-290;clipR.setAttribute('width',cw);clipTo(630,2000)},.45);
   const ROWS=[[['hy'],'$','+','0','+'],[['irr'],'0','+','0','+'],[['irr','int'],'$','+++','0','+++','g2'],[['int'],'$','++','0','++'],
    [['adj'],'0','+','0','0'],[['rs'],'$','++','0','+'],[['ag'],'$','++','0','+'],[['rs','ag'],'$$','+++','++','++'],
    [['adj','rs'],'$$','++','+','++'],[['adj','rs','ag'],'$$','++++','+++','++','g1']];
@@ -1182,12 +1371,23 @@ const GOALS={g1:{c:'var(--gP)',s:['adjH','rsV','rs1','agV','agH']},g2:{c:'var(--
 })();
 
 /* ---------- expert counts and suggestions filter ---------- */
-$$('.dots .d').forEach(d=>{const k=+d.dataset.k;d.setAttribute('aria-hidden','true');d.innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')});
+$$('.dots .d').forEach(d=>{const k=+d.dataset.k;d.setAttribute('aria-hidden','true');d.innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<k?'on':''}" style="--i:${i}"></i>`).join('')});
 (function(){const fb=$$('[data-ff]'),rows=$$('#fbT tbody tr');
   fb.forEach(b=>b.addEventListener('click',()=>{press(fb,b);const f=b.dataset.ff;rows.forEach(r=>r.hidden=f!=='all'&&r.dataset.s!==f)}))})();
 
+/* ---------- gentle entrance and reveal on scroll ---------- */
+(function(){
+  $$('.hero .wrap:first-child>*').forEach((e,i)=>{e.classList.add('a');e.style.setProperty('--d',(i*130)+'ms')});
+  const t=$$('.cover,.brief>div,.split>.head,.split>.body>*:not(.dots),.dots>div,.wheelfig,.step>*,.closing blockquote,.about>div');
+  t.forEach(e=>e.classList.add('rv'));
+  [['.brief>div',110],['.dots>div',90],['.about>div',120]].forEach(([q,ms])=>$$(q).forEach((e,i)=>e.style.setProperty('--d',(i*ms)+'ms')));
+  if(reduce||!('IntersectionObserver' in window)){t.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});
+  t.forEach(e=>io.observe(e));
+})();
+
 /* ---------- printing: open the folded parts ---------- */
-addEventListener('beforeprint',()=>{$$('details').forEach(d=>d.open=true);$$('#fbT tbody tr').forEach(r=>r.hidden=false);$('#goalT').classList.remove('hide-names')});
+addEventListener('beforeprint',()=>{if(window._deltaPrint)_deltaPrint();if(window._eadpPrint)_eadpPrint();$$('.rv').forEach(e=>e.classList.add('in'));$('#wheel').classList.remove('pre');$$('details').forEach(d=>d.open=true);$$('#fbT tbody tr').forEach(r=>r.hidden=false);$('#goalT').classList.remove('hide-names')});
 </script>
 </body>
 </html>
