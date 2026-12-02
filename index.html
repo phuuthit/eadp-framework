@@ -58,17 +58,19 @@ sup a{text-decoration:none;font-size:.72em;padding:0 1px}
 /* hero */
 .hero{padding:40px 0 0}
 .hero .stand{font:400 clamp(20px,2.15vw,26px)/1.4 var(--serif);margin:18px 0 14px}
-.hero .by{font-size:15.5px;color:var(--muted);margin:0 0 26px}
+.hero .by{font-size:15.5px;color:var(--muted);margin:0 0 30px}
 .hero .by b{color:var(--ink);font-weight:600}
 .cover{margin:0}
 .cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0 28px;margin-top:10px}
+.band .kicker{margin-bottom:6px}
 .hero .delta{margin:0}
-.hero .dtitle{margin-bottom:8px}
+.hero .dtitle{font-size:clamp(21px,2.1vw,25px);margin-bottom:8px}
 .hero .sky{min-height:60px;padding:8px 8px 2px}
 .hero .dg .lab{min-height:6.4em}
 figure{margin:0}
 figcaption,.cap{font-size:14.5px;line-height:1.5;color:var(--muted);margin-top:10px;max-width:76ch}
-.brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin:52px 0 0;padding:0}
+.brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin:44px 0 0;padding:0}
 .brief div{border-top:2px solid var(--ink);padding-top:14px}
 .brief dt{font:600 13px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
 .brief dd{margin:0;font-size:16.5px;line-height:1.5}
@@ -122,7 +124,9 @@ table.t .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .hzi.hot{color:var(--river)}
 .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .dg{all:unset;box-sizing:border-box;display:block;cursor:pointer;--wa:#BFDDEB;--pl:#3E8E41;--pf:#8CC56A;--ea:#E8D6B8}
-.dg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dg:focus-visible{outline:none}
+.dg:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.dg:focus-visible .ln{box-shadow:0 3px 0 var(--ink)}
 .dg .sc{display:block;position:relative}
 .dg svg{display:block;position:relative;width:100%;height:auto;overflow:visible}
 .dg .ln{display:block;height:3px;background:var(--slate);transition:margin .7s cubic-bezier(.2,.7,.2,1) var(--dl),background .6s ease var(--dl),box-shadow .2s}
@@ -364,6 +368,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
 }
 @media print{
   .topbar,.rail,.tabs,#tip{display:none!important}
+  .band{background:none}
   .js .rv,.js .hero .a{opacity:1!important;transform:none!important;animation:none!important}
   .js .dots .d i.on{background:var(--slate)!important}
   .js .cover img{animation:none!important}
@@ -386,7 +391,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
   <div class="wrap">
     <a class="me" href="https://phuuthit.github.io/phuuthitkyaw/">Phuu Thit Kyaw</a>
     <nav aria-label="Sections" id="topnav">
-      <a href="#problem">The problem</a>
+      <a href="#issue">The issue</a>
       <a href="#idea">The idea</a>
       <a href="#framework">The framework</a>
       <a href="#experts">Expert review</a>
@@ -406,7 +411,8 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
     <p class="stand">Climate adaptation is often planned for a whole area at once, as if everyone there faced the same problem. This thesis proposes EADP<sup><a href="#n1" id="r1">1</a></sup>, a seven-step framework in which each affected group assesses its own impacts, chooses its own measures and designs its own adaptation pathways.</p>
     <p class="by">By <b>Phuu Thit Kyaw</b>. Supervisors: Maaike van Aalst (Deltares) and Loc Huu (Josh) Ho (Wageningen University &amp; Research). About a ten-minute read.</p>
   </div>
-  <div class="wrap">
+  <div class="band"><div class="wrap">
+    <p class="kicker">The issue in one picture</p>
     <figure class="delta" id="delta" data-step="1">
       <p class="dtitle">Same hazards, different impacts</p>
       <div class="tabs" role="group" aria-label="Steps of the illustration">
@@ -431,6 +437,8 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
       <p class="note" id="dnote" aria-live="polite"></p>
       <figcaption>Figure 1. Same hazards, different impacts. A hypothetical example from the defence presentation: four groups in the Vietnamese Mekong Delta, and the impact each of them ranks highest. Illustration drawn for this page.</figcaption>
     </figure>
+  </div></div>
+  <div class="wrap">
     <dl class="brief">
       <div><dt>The question</dt><dd>How can the adaptation pathways approach be extended to integrate equity?</dd></div>
       <div><dt>What I did</dt><dd>Three systematic literature reviews gave a first draft of a framework. Ten experts then evaluated it in interviews, and the draft was refined.</dd></div>
@@ -441,10 +449,10 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
 </header>
 
 <!-- ================= PROBLEM ================= -->
-<section class="sec" id="problem">
+<section class="sec" id="issue">
   <div class="wrap split">
     <div class="head">
-    <p class="kicker">The starting point</p>
+    <p class="kicker">The issue</p>
     <h2>Climate change does not affect everyone equally. Plans often assume it does.</h2>
     </div>
     <div class="body">
@@ -452,7 +460,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
       <p>The effects of climate change are not spread evenly. Groups that are already marginalised or vulnerable, because of their income, gender, race, age or where they live, are affected more than others (IPCC, 2022).</p>
       <p>Figure 1, at the top of this page, shows this with the example used in the thesis: the same hazards reach a whole delta, but each group living in it ranks a different impact highest.</p>
       <p><b>Adaptation pathways</b> are a well-known way to plan for an uncertain future. Instead of one fixed plan, a pathway is a sequence of measures: some to carry out now, some to keep for later, with agreed points at which to move from one to the next. This keeps options open and helps to avoid being locked in to a choice that later turns out badly.</p>
-      <p>But pathway approaches often look from above. They work with <span class="term" tabindex="0" data-def="Looking at a whole area or population as one, using totals or averages.">aggregated</span> outcomes, or assume that everyone in an area will respond in the same way. The thesis names three problems that follow from this:</p>
+      <p>But pathway approaches often look from above. They work with <span class="term" tabindex="0" data-def="Looking at a whole area or population as one, using totals or averages.">aggregated</span> outcomes, or assume that everyone in an area will respond in the same way. The thesis names three issues that follow from this:</p>
       <ul>
         <li><b>Uneven outcomes.</b> Climate impacts and the benefits of adaptation measures are distributed unevenly between groups. An average hides this.</li>
         <li><b>Uneven voice.</b> Top-down, expert-driven processes leave out marginalised voices.</li>
@@ -1377,8 +1385,8 @@ $$('.dots .d').forEach(d=>{const k=+d.dataset.k;d.setAttribute('aria-hidden','tr
 /* ---------- gentle entrance and reveal on scroll ---------- */
 (function(){
   $$('.hero .wrap:first-child>*').forEach((e,i)=>{e.classList.add('a');e.style.setProperty('--d',(i*130)+'ms')});
-  const t=$$('.hero .delta,.brief>div,.split>.head,.split>.body>*:not(.dots),.dots>div,.wheelfig,.step>*,.closing blockquote,.about>*');
-  $('.hero .delta').style.setProperty('--d','450ms');
+  const t=$$('.band .kicker,.hero .delta,.brief>div,.split>.head,.split>.body>*:not(.dots),.dots>div,.wheelfig,.step>*,.closing blockquote,.about>*');
+  $('.hero .delta').style.setProperty('--d','450ms');$('.band .kicker').style.setProperty('--d','450ms');
   t.forEach(e=>e.classList.add('rv'));
   [['.brief>div',110],['.dots>div',90],['.about>*',120]].forEach(([q,ms])=>$$(q).forEach((e,i)=>e.style.setProperty('--d',(i*ms)+'ms')));
   if(reduce||!('IntersectionObserver' in window)){t.forEach(e=>e.classList.add('in'));return}
