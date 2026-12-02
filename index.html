@@ -98,6 +98,7 @@ table.t .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 16px;font-size:15.5px}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:5px 0;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
 .tabs button:hover{color:var(--ink)}
+.tabs button:focus-visible{outline:1px dotted var(--muted);outline-offset:4px}
 .tabs button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 .tabs .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
 .tabs .lab{color:var(--muted);font-size:14px;padding:5px 0}
@@ -487,17 +488,17 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
   <div class="wrap split">
     <div class="head">
     <p class="kicker">The idea</p>
-    <h2>From one map for everyone to a map for each group</h2>
+    <h2>From one future plan for everyone to a future plan for each group</h2>
     </div>
     <div class="body">
     <div class="prose">
-      <p>At the end of the original pathways approach, there is one pathways map and everyone gets the same adaptation measures. In EADP, each stakeholder group designs its own map, so different groups can get different solutions.</p>
+      <p>At the end of the original pathways approach, there is one plan for the future, drawn as a single map of adaptation pathways, and everyone gets the same adaptation measures. In EADP, each stakeholder group designs its own future plan, so different groups can get different solutions.</p>
       <p>Use the three views below to see the difference.</p>
     </div>
     <figure class="figwide">
       <div class="tabs" role="group" aria-label="View">
-        <button type="button" data-gv="one" aria-pressed="true">One map for the whole area</button>
-        <button type="button" data-gv="groups" aria-pressed="false">A map for each group</button>
+        <button type="button" data-gv="one" aria-pressed="true">Adaptation pathways for the whole area</button>
+        <button type="button" data-gv="groups" aria-pressed="false">Adaptation pathways for each group</button>
         <button type="button" data-gv="eval" aria-pressed="false">Checked against fairness goals</button>
       </div>
       <div class="tabs" id="gfilter" role="group" aria-label="Show one goal" hidden>
@@ -509,7 +510,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
       </div>
       <div class="groups" id="groups"></div>
       <p class="note" id="gnote" aria-live="polite"></p>
-      <figcaption>Figure 2. A hypothetical illustration. Each line is an adaptation measure. A dot is a point where a group can move to another measure; a short bar means a measure stops working. SD1 and SD2 are two strategic directions set by decision-makers (see Step 2). Redrawn from the thesis (Figures D6 and D7) and the defence presentation. The single map is a schematic.</figcaption>
+      <figcaption>Figure 2. A hypothetical illustration. Each line is an adaptation measure. A dot is a point where a group can move to another measure; a short bar means a measure stops working. SD1 and SD2 are two strategic directions set by decision-makers (see Step 2). Each drawing is a map of adaptation pathways, the way a future plan is shown in this approach. Redrawn from the thesis (Figures D6 and D7) and the defence presentation. The single map is a schematic.</figcaption>
     </figure>
 
     <div class="prose">
@@ -1155,10 +1156,10 @@ const GVAR={u:'var(--gU)',p:'var(--gP)',s:'var(--gS)'};
       el('text',{x:488,y:m+5,class:'gt'},s).textContent=l};br(62,180,'SD1');br(228,350,'SD2');}
     fig.appendChild(s);const cap=document.createElement('figcaption');cap.textContent=label;fig.appendChild(cap);host.appendChild(fig);figs.push(fig);
   }
-  draw(WHOLE,-1,'One pathways map for the whole area',true);
+  draw(WHOLE,-1,'Adaptation pathways for the whole area',true);
   GDATA.forEach((g,i)=>draw(g,i,'Stakeholder group '+(i+1),false));
-  const NOTE={one:'The aggregated view: one pathways map, and the same measures for everyone.',
-    groups:'The EADP view: each group designs its own pathways, under the same strategic directions.',
+  const NOTE={one:'The aggregated view: one set of adaptation pathways, with the same measures for everyone.',
+    groups:'The EADP view: each group designs its own adaptation pathways, under the same strategic directions.',
     eval:'Each group then checks its pathways against the shared fairness goals. The colour shows which goal a pathway serves best. Different groups can prefer different pathways for the same goal.'};
   function paint(){
     figs.forEach((f,i)=>f.hidden=(view==='one')!==(i===0));
