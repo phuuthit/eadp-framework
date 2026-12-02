@@ -45,9 +45,11 @@ sup a{text-decoration:none;font-size:.72em;padding:0 1px}
 
 /* top bar */
 .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.topbar .wrap{display:flex;align-items:center;gap:26px;height:56px}
+.topbar .wrap{display:flex;align-items:center;gap:22px;height:56px}
 .topbar .me{font:500 18px var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
-.topbar nav{display:flex;gap:22px;font-size:15px;overflow-x:auto;white-space:nowrap;margin-left:auto;scrollbar-width:none}
+.topbar nav{display:flex;gap:18px;font-size:15px;overflow-x:auto;white-space:nowrap;margin-left:auto;scrollbar-width:none;min-width:0}
+.topbar .dl{flex:none;background:var(--river);color:#fff;font:600 14.5px var(--sans);padding:8px 14px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.topbar .dl:hover{background:var(--ink);color:#fff}
 .topbar nav::-webkit-scrollbar{display:none}
 .topbar nav a{color:var(--muted);text-decoration:none;padding:17px 0 15px;border-bottom:2px solid transparent}
 .topbar nav a:hover{color:var(--ink)}
@@ -64,6 +66,7 @@ sup a{text-decoration:none;font-size:.72em;padding:0 1px}
 .cover img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0 28px;margin-top:10px}
 .band .kicker{margin-bottom:6px}
+.hero .delta .note,.hero .delta figcaption{max-width:none}
 .hero .delta{margin:0}
 .hero .dtitle{font-size:clamp(21px,2.1vw,25px);margin-bottom:8px}
 .hero .sky{min-height:60px;padding:8px 8px 2px}
@@ -351,6 +354,9 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
   body{font-size:17px}
   .wrap{padding:0 18px}
   .topbar .me{display:none}
+  .topbar .dl .w{display:none}
+  .topbar .dl{padding:7px 10px;font-size:13.5px}
+  .topbar .wrap{gap:14px}
   .topbar nav{margin-left:0}
   .hero{padding-top:40px}
   .cover img{aspect-ratio:4/3}
@@ -401,6 +407,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
       <a href="#method">Method</a>
       <a class="pdf" href="https://drive.google.com/file/d/17CQLBzA0IQG4cQkAVCk0CmWgZGf_lump/view?usp=drive_link" target="_blank" rel="noopener">Full thesis</a>
     </nav>
+    <a class="dl" href="EADP-brief.pdf" download="EADP-brief-Phuu-Thit-Kyaw.pdf" title="Download the 2-page brief (PDF)" aria-label="Download the 2-page brief (PDF)">↓ 2-page brief<span class="w"> (PDF)</span></a>
   </div>
   <div id="progress"></div>
 </div>
@@ -1034,6 +1041,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
       </figure>
       <div>
         <h4>Read more</h4>
+        <p style="margin:0 0 10px"><a href="EADP-brief.pdf" download="EADP-brief-Phuu-Thit-Kyaw.pdf">Download the 2-page brief (PDF)</a></p>
         <p style="margin:0 0 10px"><a href="https://drive.google.com/file/d/17CQLBzA0IQG4cQkAVCk0CmWgZGf_lump/view?usp=drive_link" target="_blank" rel="noopener">Read the full thesis (PDF)</a></p>
         <p style="margin:0 0 10px"><a href="https://phuuthit.github.io/phuuthitkyaw/">About Phuu Thit Kyaw: profile and other work</a></p>
         <p style="margin:0"><a href="https://www.linkedin.com/in/phuu-thit-kyaw/" target="_blank" rel="noopener">LinkedIn</a></p>
