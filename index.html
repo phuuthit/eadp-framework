@@ -277,7 +277,7 @@ table.score tbody tr:hover,table.score tbody tr.hl,table.score tbody tr:focus-vi
 .ring{display:inline-block;width:15px;height:15px;border-radius:50%;border:4px solid;margin-right:3px;vertical-align:-2px;background:#fff}
 .pname{margin-left:6px}
 td.win{font-weight:600}
-td.win span{display:inline-block;border:2px solid var(--wc);border-radius:50%;padding:1px 9px}
+td.win span{display:inline-block;border:2.5px solid var(--wc);border-radius:50%;padding:1px 9px;background:#fff;box-shadow:0 0 0 2px #fff}
 .takeaway{font:400 22px/1.42 var(--serif);max-width:640px;margin:26px 0 0}
 
 /* heatmap */
@@ -301,6 +301,28 @@ td.win span{display:inline-block;border:2px solid var(--wc);border-radius:50%;pa
 .dots p b{font:500 21px var(--serif);margin-right:4px}
 .st{font:600 13px var(--sans);white-space:nowrap}
 .st.done{color:var(--river)} .st.later{color:#A8561F}
+/* suggestions tally */
+.tally{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:24px 0 4px}
+.tally .blk{display:flex;gap:5px}
+.tally .blk i{width:18px;height:18px;border-radius:3px;background:var(--river)}
+.tally .blk i.l{background:#A8561F}
+.tally p{margin:0;font-size:17px}
+.tally p b{font:500 21px var(--serif);margin-right:4px}
+.tally .lt{color:#A8561F;font-weight:600}
+/* literature review funnel */
+.funnel{max-width:820px;margin:28px 0 0}
+.funnel .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.funnel .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--sw)}
+.funnel .fr{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.funnel .fr:last-of-type{border-bottom:1px solid var(--line)}
+.funnel .fl{font-size:15.5px;line-height:1.35}
+.funnel .fl b{font-weight:600;margin-right:4px}
+.funnel .bars{display:grid;gap:5px}
+.funnel .bar{display:flex;align-items:center;gap:8px;font:600 13.5px var(--sans);font-variant-numeric:tabular-nums}
+.funnel .bar i{display:block;height:14px;border-radius:2px;width:var(--w);background:var(--sw)}
+.js .funnel .bar i{width:0;transition:width .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*160ms + 200ms)}
+.js .funnel.in .bar i{width:var(--w)}
+@media (prefers-reduced-motion:reduce){.js .funnel .bar i{transition:none}}
 tr[hidden]{display:none}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--muted);line-height:1.5}
 .experts{columns:2;column-gap:36px;font-size:16px;padding-left:20px;max-width:780px}
@@ -367,6 +389,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
   .hzi{flex-direction:column;text-align:center;font-size:13px;gap:2px}
   .dg .imp{font-size:19px}
   .dots>div{grid-template-columns:1fr;gap:6px}
+  .funnel .fr{grid-template-columns:1fr;gap:8px}
   .experts{columns:1}
   .fc .c2{grid-template-columns:1fr}
   table.t{font-size:15px}
@@ -793,7 +816,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
               <thead><tr><th>Pathway</th><th>Relative cost</th><th>Effects for the rice farmers</th><th>Goal 1<br>Effects for the most vulnerable</th><th>Goal 2<br>Effects for overall benefits</th></tr></thead>
               <tbody></tbody>
             </table></div>
-            <p class="cap">Table 1. Scorecard for the rice farmers' pathways. 0 means no effect or no cost. More + signs mean a larger positive effect; more $ signs mean a higher cost. The circled score is the best for that goal. Hypothetical. Redrawn from Figure 4.6 of the thesis.</p>
+            <p class="cap">Table 1. Scorecard for the rice farmers' pathways. 0 means no effect or no cost. More + signs, and a darker grey-blue cell, mean a larger positive effect; more $ signs, and a darker sand cell, mean a higher cost. The circled score is the best for that goal. Hypothetical. Redrawn from Figure 4.6 of the thesis.</p>
 
             <div class="prose" style="margin-top:26px">
               <p>If the goal is to benefit the most vulnerable group, for example landless workers, pathways with shrimp farming and agroforestry do best, because they can create employment. If the goal is to grow the regional economy for all, pathways with intensified rice production do best.</p>
@@ -909,6 +932,10 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
     <div class="prose">
       <p>The experts' feedback came down to eleven suggestions: five additions and six modifications. No one suggested removing anything. Suggestions were taken up if they fitted the theory and the scope of the thesis. Nine were taken up, and two were left for further research.</p>
     </div>
+    <div class="tally">
+      <div class="blk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l"></i><i class="l"></i></div>
+      <p><b>9 of 11</b> suggestions taken up · <span class="lt">2</span> left for further research</p>
+    </div>
     <div class="tabs" role="group" aria-label="Filter suggestions" style="margin-top:22px">
       <button type="button" data-ff="all" aria-pressed="true">All 11 suggestions</button>
       <button type="button" data-ff="done" aria-pressed="false">Taken up (9)</button>
@@ -990,6 +1017,22 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 40px;font
       <h3>Phase 1: three literature reviews</h3>
       <p>Each review followed the PRISMA<sup><a href="#n8" id="r8">8</a></sup> checklist, used Scopus and Google Scholar, and covered English-language research and review articles in environmental science from 2020 onwards. Review 3 started from 2018, because the first search found fewer than ten papers.</p>
     </div>
+    <figure class="funnel" aria-label="Papers kept at each stage of the three literature reviews">
+      <div class="key"><span style="--sw:#C9D6DC">Identified</span><span style="--sw:#7FA2B1">After screening</span><span style="--sw:var(--slate)">Included</span></div>
+      <div class="fr"><div class="fl"><b>Review 1</b>Steps in pathway frameworks</div><div class="bars">
+        <div class="bar" style="--sw:#C9D6DC;--w:63.6%;--k:0"><i></i>28</div>
+        <div class="bar" style="--sw:#7FA2B1;--w:25%;--k:1"><i></i>11</div>
+        <div class="bar" style="--sw:var(--slate);--w:18.2%;--k:2"><i></i>8</div></div></div>
+      <div class="fr"><div class="fl"><b>Review 2</b>Tools for distributional impacts</div><div class="bars">
+        <div class="bar" style="--sw:#C9D6DC;--w:100%;--k:0"><i></i>44</div>
+        <div class="bar" style="--sw:#7FA2B1;--w:59.1%;--k:1"><i></i>26</div>
+        <div class="bar" style="--sw:var(--slate);--w:13.6%;--k:2"><i></i>6</div></div></div>
+      <div class="fr"><div class="fl"><b>Review 3</b>Tools for equitable adaptation measures</div><div class="bars">
+        <div class="bar" style="--sw:#C9D6DC;--w:40.9%;--k:0"><i></i>18</div>
+        <div class="bar" style="--sw:#7FA2B1;--w:27.3%;--k:1"><i></i>12</div>
+        <div class="bar" style="--sw:var(--slate);--w:13.6%;--k:2"><i></i>6</div></div></div>
+      <figcaption>Figure 5. Papers kept at each stage of the three reviews: 90 papers identified, 49 left after screening, and 20 included. From the PRISMA flow diagrams in Appendix A of the thesis.</figcaption>
+    </figure>
     <div class="scroll"><table class="t" style="max-width:1000px;min-width:720px">
       <thead><tr><th style="width:5.5em">Review</th><th>Question</th><th style="width:30%">Search terms</th><th>Identified</th><th>After screening</th><th>Included</th></tr></thead>
       <tbody>
@@ -1360,10 +1403,13 @@ const GOALS={g1:{c:'var(--gP)',s:['adjH','rsV','rs1','agV','agH']},g2:{c:'var(--
    [['adj'],'0','+','0','0'],[['rs'],'$','++','0','+'],[['ag'],'$','++','0','+'],[['rs','ag'],'$$','+++','++','++'],
    [['adj','rs'],'$$','++','+','++'],[['adj','rs','ag'],'$$','++++','+++','++','g1']];
   const tb=$('#score tbody');
+  const lv=s=>s==='0'?0:s.length;
+  const eff=s=>{const n=lv(s);return n?`background:color-mix(in srgb,var(--slate) ${[0,12,24,38,52][n]}%,transparent);`:''};
+  const cost=s=>{const n=lv(s);return n?`background:color-mix(in srgb,var(--sandLine) ${[0,22,44][n]}%,transparent);`:''};
   ROWS.forEach(r=>{const tr=document.createElement('tr');tr.tabIndex=0;
     const name=r[0].map(k=>M[k].s).join(' → ');
-    tr.innerHTML=`<td>${r[0].map(k=>`<span class="ring" style="border-color:${M[k].c}"></span>`).join('')}<span class="pname">${name}</span></td><td>${r[1]}</td><td>${r[2]}</td>
-     <td class="${r[5]==='g1'?'win':''}" style="--wc:var(--gP)"><span>${r[3]}</span></td><td class="${r[5]==='g2'?'win':''}" style="--wc:var(--gU)"><span>${r[4]}</span></td>`;
+    tr.innerHTML=`<td>${r[0].map(k=>`<span class="ring" style="border-color:${M[k].c}"></span>`).join('')}<span class="pname">${name}</span></td><td style="${cost(r[1])}">${r[1]}</td><td style="${eff(r[2])}">${r[2]}</td>
+     <td class="${r[5]==='g1'?'win':''}" style="${eff(r[3])}--wc:var(--gP)"><span>${r[3]}</span></td><td class="${r[5]==='g2'?'win':''}" style="${eff(r[4])}--wc:var(--gU)"><span>${r[4]}</span></td>`;
     const on=()=>{tb.querySelectorAll('tr').forEach(x=>x.classList.remove('hl'));tr.classList.add('hl');paint('row',r[0])};
     const off=()=>{tr.classList.remove('hl');paint(goal==='none'?'all':'goal',goal)};
     tr.addEventListener('mouseenter',on);tr.addEventListener('mouseleave',off);tr.addEventListener('focus',on);tr.addEventListener('blur',off);
